@@ -7,6 +7,8 @@
 #include "proc.h"
 #include "vm.h"
 
+extern struct proc proc[NPROC];
+
 uint64
 sys_exit(void)
 {
@@ -107,3 +109,59 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+uint64
+sys_hello(void)
+{
+  printf("Hello from the kernel!");
+  return 0;
+}
+
+uint64
+sys_getpid2(void)
+{
+  return myproc()->pid;
+}
+
+uint64
+sys_getppid(void)
+{
+  struct proc *p=myproc();
+  if(p->parent==0)
+     return -1;
+  return p->parent->pid;
+}
+
+uint64
+sys_getnumchild(void)
+{
+  struct proc *p=myproc();
+  struct proc *pp;
+  int count=0;
+   for(pp=proc;pp<&proc[NPROC];pp++){
+     if(pp->parent==p&&pp->state!=ZOMBIE){
+       count++;
+     }
+    }
+ return count;
+}
+
+uint64
+sys_getsyscount(void)
+{
+   return myproc()->syscount;
+}
+
+uint64
+sys_getchildsyscount(void)
+{
+  int pid;
+  argint(0,&pid);
+  struct proc *p=myproc();
+  struct proc *pp;
+  for(pp=proc;pp<&proc[NPROC];pp++){
+    if(pp->pid==pid&&pp->parent==p){
+      return pp->syscount;    }
+  }
+  return -1;
+}
+

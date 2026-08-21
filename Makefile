@@ -122,8 +122,7 @@ mkfs/mkfs: mkfs/mkfs.c $K/fs.h $K/param.h
 # Prevent deletion of intermediate files, e.g. cat.o, after first build, so
 # that disk image changes after first build are persistent until clean.  More
 # details:
-# http://www.gnu.org/software/make/manual/html_node/Chained-Rules.html
-.PRECIOUS: %.o
+# http://www.gnu.org/software/make/manual/html_node/Chained-Rules.htm.PRECIOUS: %.o
 
 UPROGS=\
 	$U/_cat\
@@ -145,7 +144,17 @@ UPROGS=\
 	$U/_logstress\
 	$U/_forphan\
 	$U/_dorphan\
-
+	$U/_hello\
+	$U/_getpid2\
+	$U/_getppid\
+	$U/_getnumchild\
+	$U/_getsyscount\
+	$U/_getchildsyscount\
+	$U/_Testbasic\
+	$U/_test_children\
+        $U/_test_fork_syscount\
+        $U/_test_syscount\
+	
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
 
